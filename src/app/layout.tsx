@@ -48,7 +48,7 @@ const jost = Jost({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru">
+    <html lang="ru" className={`${jost.variable} ${merriweather.variable}`}>
       <body>
         <Header />
         <main>{children}</main>
