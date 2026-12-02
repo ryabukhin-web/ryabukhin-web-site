@@ -1,0 +1,6 @@
+export function Stack() {
+  return (
+    <>
+    </>
+  );
+}

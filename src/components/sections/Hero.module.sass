@@ -1,0 +1,111 @@
+.top-section
+    position: relative
+    z-index: 1
+    margin-top: 0
+    background: #FFF
+
+    &__networks
+        display: none
+
+    &__inner
+        position: relative
+        z-index: 1
+        margin: 0 auto
+        display: flex
+        align-items: stretch
+        justify-content: flex-start
+
+    &__left
+        width: 50%
+
+    &__right
+        width: 50%
+
+    .wrapper
+        height: 100%
+
+    &__right-inner
+        height: 100%
+        display: flex
+        flex-flow: column
+        align-items: flex-start
+        justify-content: center
+
+    &__body
+        flex-flow: 1
+        display: flex
+        flex-flow: column
+        align-items: flex-start
+        justify-content: center
+        padding: 80px 0 80px 120px
+        max-width: 624px
+        position: relative
+        z-index: 1
+
+    &__title
+        color: #000
+        font-family: "Merriweather", serif
+        font-size: 46px
+        font-weight: 400
+        line-height: 140%
+        padding: 40px 0 0 0
+        position: relative
+        margin: 0 0 40px 0
+
+        .title
+            color: #000
+            margin: 0
+
+            &::before
+                background: #FF5D2B
+
+    &__quote
+        padding: 22px 0 0 82px
+        font-family: "Merriweather", serif
+        color: #393a39
+        font-size: 32px
+        font-weight: 700
+        line-height: 140%
+        position: relative
+        max-width: 590px
+
+        &::before
+            content: ''
+            top: 0
+            left: 0
+            position: absolute
+            width: 57px
+            height: 44px
+            background-image: url(/images/quote.png)
+            background-position: top left
+            background-repeat: no-repeat
+            background-size: 100% auto
+            background-size: contain
+
+    &__text
+        font-family: "Jost", sans-serif
+        color: #000
+        font-size: 24px
+        font-weight: 400
+        line-height: 160%
+        letter-spacing: 1px
+        margin: 0 0 40px 0
+
+        p
+            &:last-child
+                margin-bottom: 0
+
+    &__bottom
+        display: flex
+        align-items: center
+        justify-content: flex-start
+        flex-wrap: wrap
+
+    &__button
+        margin-right: 15px
+
+        &:last-child
+            margin-right: 0
+
+    &__image-container
+        height: 100%
