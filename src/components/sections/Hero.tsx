@@ -7,21 +7,21 @@ import s from "./Hero.module.sass";
 
 export function Hero() {
   return (
-    <section className={s["top-section"]} id="top">
-      <div className={s["top-section__inner"]}>
+    <section className={s["hero"]} id="top">
+      <div className={s["hero__inner"]}>
 
-        <div className={s["top-section__left"]}>
-          <ImageContainer src="/images/top-section-back.png" alt="" priority className={s["top-section__image"]} />
+        <div className={s["hero__left"]}>
+          <ImageContainer src="/images/hero-back.png" alt="" priority className={s["hero__image"]} />
         </div>
 
-        <div className={s["top-section__right"]}>
+        <div className={s["hero__right"]}>
           <Wrapper>
-            <div className={s["top-section__body"]}>
-              <Title level={1} variant={["line"]}>
+            <div className={s["hero__body"]}>
+              <Title level={1} variant={["title_line"]}>
                 {site.hero.title}
               </Title>
-              <p className={s["top-section__text"]}>{site.hero.text}</p>
-              <div className={s["top-section__bottom"]}>
+              <p className={s["hero__text"]}>{site.hero.text}</p>
+              <div className={s["hero__bottom"]}>
                 <Button href={site.hero.primaryCta.href} variant="background">
                   {site.hero.primaryCta.label}
                 </Button>
@@ -32,7 +32,7 @@ export function Hero() {
             </div>
           </Wrapper>
         </div>
-        
+
       </div>
     </section>
   );

@@ -1,7 +1,20 @@
 .image-container
-  position: relative
-  width: 100%
-  overflow: hidden
+    margin: 0
+    display: block
+    background-color: #FFF
+    background-repeat: no-repeat
+    background-size: 100% auto
+    background-size: cover
+    background-position: center
+    position: relative
+    aspect-ratio: 1
 
-  &__image
-    object-fit: cover
+    &::before
+        content: ''
+        display: block
+        width: 100%
+        height: auto
+        padding: 100% 0 0
+
+    &__image
+        object-fit: cover

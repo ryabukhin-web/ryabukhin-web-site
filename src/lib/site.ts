@@ -6,6 +6,38 @@ export const navItems = [
   { href: "/contacts", label: "Контакты" },
 ] as const;
 
+export type StackCategory = {
+  title: string;
+  items: string[];
+};
+
+export const stack: StackCategory[] = [
+  {
+    title: 'Языки',
+    items: ['TypeScript', 'JavaScript', 'HTML', 'CSS/SCSS'],
+  },
+  {
+    title: 'Фреймворки и библиотеки',
+    items: ['React', 'Next.js', 'Vue', 'Svelte'],
+  },
+  {
+    title: 'Инструменты',
+    items: ['Vite', 'Webpack', 'Git', 'Figma', 'Docker'],
+  },
+  {
+    title: 'Практики',
+    items: ['Accessibility (a11y)', 'Performance', 'Адаптивная вёрстка', 'Тестирование'],
+  },
+  {
+    title: 'Backend / смежное',
+    items: ['Node.js', 'REST API', 'WordPress', 'PostgreSQL'],
+  },
+  {
+    title: 'Процессы',
+    items: ['Code Review', 'CI/CD', 'Agile/Scrum', 'Документация'],
+  },
+];
+
 export default {
   name: "Никита Рябухин",
   role: "Frontend-разработчик",

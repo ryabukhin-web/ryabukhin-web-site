@@ -1,0 +1,47 @@
+.button
+    border-radius: 15px
+    transition: all .3s
+    width: 230px
+    height: 60px
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    cursor: pointer
+
+    &_background
+        font-weight: 500
+        line-height: 150%
+        color: #FFF
+        background: #FF5D2B
+        border: none
+        position: relative
+        transition: all .3s
+
+        &:hover
+            background: #b93d17
+
+    &_transparent
+        font-weight: 500
+        line-height: 150%
+        color: #FF5D2B
+        background: transparent
+        box-sizing: border-box
+        border: 2px solid #FF5D2B
+        transition: all .3s
+
+        &:hover
+            background: #b93d17
+            border-color: #b93d17
+            color: #FFF
+
+    &_white
+        font-weight: 600
+        line-height: 150%
+        color: #FFF
+        background: transparent
+        box-sizing: border-box
+        border: 2px solid #FF5D2B
+
+        &:hover
+            background: #FF5D2B
+            color: #FFF

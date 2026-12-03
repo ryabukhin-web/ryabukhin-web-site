@@ -1,0 +1,31 @@
+.card
+  box-sizing: border-box
+  border: 4px solid #EEE
+  border-radius: 14px
+  background: #FFF
+  height: 100%
+  padding: 40px
+  transition: transform .2s, box-shadow .2s
+
+  &:hover
+    transform: translateY(-2px)
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08)
+
+  &__title
+    font-family: var(--font-heading)
+    font-size: 24px
+    font-weight: 700
+    line-height: 140%
+    color: #393A39
+    margin-bottom: 20px
+
+  &__text
+    color: #767D8B
+
+  &__list
+    display: flex
+    flex-wrap: wrap
+    gap: 8px
+    margin: 0
+    padding: 0
+    list-style: none

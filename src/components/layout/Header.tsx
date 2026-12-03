@@ -1,31 +1,51 @@
+'use client';
+
+import clsx from 'clsx';
+import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
 import { Nav } from './Nav';
-import { Wrapper } from '../ui/Wrapper';
-//import SearchLink from './SearchLink'; // если нужен
+import { Wrapper } from '@/components/ui/Wrapper';
 import s from './Header.module.sass';
 
+type HeaderProps = {
+  variant?: 'light' | 'dark';
+};
+
 export function Header({ variant = 'dark' }: HeaderProps) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const classes = clsx(s.header, variant && s[`header_${variant}`], {
+     [s.header_scrolled]: scrolled,
+   });
+
   return (
-    <header className={s.header}>
-      <div className={s.header__inner}>
-        <Wrapper>
-          <div className={s.header__top}>
-            <div className={s.header__logo}>
-              <Logo />
-            </div>
+    <header className={classes}>
+      <Wrapper>
+        <div className={s.header__inner}>
+          <div className={s.header__logo}>
+            <Logo />
+          </div>
 
-            <div className={s.header__menu}>
-              <Nav />
-            </div>
+          <div className={s.header__menu}>
+            <Nav />
+          </div>
 
-            <div className={s.header__right}>
-              <div className={s.header__search}>
-                {/* <SearchLink /> */}
-              </div>
+          <div className={s.header__right}>
+            <div className={s.header__search}>
+              {/* <SearchLink /> */}
             </div>
           </div>
-        </Wrapper>
-      </div>
+        </div>
+      </Wrapper>
     </header>
   );
 }

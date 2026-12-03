@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" className={`${jost.variable} ${merriweather.variable}`}>
       <body>
-        <Header />
+        <Header variant="light" />
         <main>{children}</main>
         {/* <Footer /> */}
       </body>

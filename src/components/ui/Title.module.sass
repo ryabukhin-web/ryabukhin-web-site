@@ -1,0 +1,33 @@
+.title
+    color: #000
+    font-family: var(--font-heading)
+    font-size: 46px
+    font-weight: 700
+    line-height: 140%
+    position: relative
+    margin-bottom: 50px
+
+    &_line
+        position: relative
+        padding: 0 0 26px 0
+
+        &::before
+            content: ''
+            position: absolute
+            bottom: 0
+            left: 0
+            width: 74px
+            height: 4px
+            background: #ff5d2b
+            border-radius: 8px
+
+    &_center
+        text-align: center
+
+        &.title_line
+            &::before
+                left: 50%
+                transform: translateX(-50%)
+
+    &_small
+        font-size: 32px

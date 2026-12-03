@@ -1,0 +1,24 @@
+.badge
+  display: inline-flex
+  align-items: center
+  padding: 4px 12px
+  border-radius: 999px
+  font-family: var(--font-heading)
+  font-size: 14px
+  line-height: 1.4
+  white-space: nowrap
+  border: 1px solid transparent
+  transition: background-color .2s, color .2s, border-color .2s
+
+  &_default
+    background: #f4f4f4
+    color: #1a1a1a
+
+  &_accent
+    background: var(--color-accent, #f34008)
+    color: #fff
+
+  &_muted
+    background: transparent
+    border-color: rgba(0, 0, 0, .15)
+    color: #555
