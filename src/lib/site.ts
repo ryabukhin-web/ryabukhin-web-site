@@ -38,6 +38,13 @@ export const stack: StackCategory[] = [
   },
 ];
 
+export const about = {
+  paragraphs: [
+    'Привет, меня зовут Никита Рябухин.',
+  ],
+  link: { href: '/about', label: 'Подробнее' },
+};
+
 export default {
   name: "Никита Рябухин",
   role: "Frontend-разработчик",

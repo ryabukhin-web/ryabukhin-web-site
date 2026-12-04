@@ -14,7 +14,7 @@ export function StackCard({ category }: StackCardProps) {
       <ul className={s.card__list}>
         {category.items.map((item) => (
           <li key={item}>
-            <Badge>{item}</Badge>
+            <Badge variant="default">{item}</Badge>
           </li>
         ))}
       </ul>
