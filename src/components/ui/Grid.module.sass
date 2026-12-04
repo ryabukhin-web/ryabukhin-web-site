@@ -1,0 +1,34 @@
+@use '@/styles/variables' as *;
+
+.grid
+  display: grid
+  grid-template-columns: 1fr
+
+  @media (min-width: $breakpoint-md)
+    &_cols-md_2
+      grid-template-columns: repeat(2, 1fr)
+
+    &_cols-md_3
+      grid-template-columns: repeat(3, 1fr)
+
+    &_cols-md_4
+      grid-template-columns: repeat(4, 1fr)
+
+  @media (min-width: $breakpoint-lg)
+    &_cols_2
+      grid-template-columns: repeat(2, 1fr)
+
+    &_cols_3
+      grid-template-columns: repeat(3, 1fr)
+
+    &_cols_4
+      grid-template-columns: repeat(4, 1fr)
+
+  &_gap_sm
+    gap: 12px
+
+  &_gap_md
+    gap: 20px
+
+  &_gap_lg
+    gap: 32px

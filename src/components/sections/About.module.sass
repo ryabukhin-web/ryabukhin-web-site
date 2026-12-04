@@ -1,0 +1,46 @@
+@use '@/styles/variables' as *;
+
+.about
+  display: grid
+  grid-template-columns: 1fr
+  gap: 32px
+
+  @media (min-width: $breakpoint-md)
+    grid-template-columns: 1.4fr 1fr   // текст шире картинки
+    align-items: start
+
+  &__content
+    // текстовая колонка
+    // если хочешь две колонки текста на широких экранах:
+    @media (min-width: $breakpoint-lg)
+      columns: 2
+      column-gap: 32px
+
+  &__text
+    margin: 0 0 16px
+    line-height: 1.7
+    break-inside: avoid         // чтобы абзац не рвался между колонками
+
+  &__link
+    display: inline-block
+    margin-top: 8px
+    font-family: var(--font-heading)
+    font-weight: 600
+    color: var(--color-accent, #f34008)
+    text-decoration: none
+    border-bottom: 1px solid currentColor
+    transition: opacity .2s
+
+    &:hover
+      opacity: .7
+
+  &__media
+    display: flex
+    justify-content: center
+
+  &__image
+    width: 100%
+    max-width: 400px
+    height: auto
+    border-radius: 12px
+    object-fit: cover
