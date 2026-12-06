@@ -1,36 +1,159 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ryabukhin - Developer Portfolio
+[![Demo](https://img.shields.io/badge/🚀_View_Demo-8A2BE2?style=for-the-badge&logo=vercel)](https://ryabukhin-dev.ru)
+[![GitHub last commit](https://img.shields.io/github/last-commit/ryabukhin-web/ryabukhin-web-site?color=FF69B4&style=for-the-badge)](https://github.com/ryabukhin-web/ryabukhin-web-site/commits/main)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000?style=for-the-badge&logo=nextdotjs)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=fff)](https://www.typescriptlang.org)
 
-## Getting Started
+Персональный сайт-портфолио фронтенд-разработчика: стек, кейсы, блог.
+Контент - Markdown-файлы (удобно вести в Obsidian), сборка - статическая (SSG), стили - SCSS Modules.
 
-First, run the development server:
+## Возможности
 
+- **Главная** - hero, стек и экспертиза, о себе, избранные проекты, последние заметки, контакты
+- **Проекты** - кейсы с задачей, стеком, ролью, результатами, галереей и ссылками на demo/repo
+- **Блог** - статьи из MD с подсветкой кода, тегами, датой, временем чтения
+- **Контент в Markdown** - frontmatter, валидация изображений (битые пути отсекаются)
+- **SEO** - `metadata`, Open Graph, `generateStaticParams` (готовый HTML для каждой страницы)
+- **Доступность** - семантика, `:focus-visible`, `prefers-reduced-motion`
+- **Адаптив** — от мобильных до широких экранов
+
+## Стек
+| Слой      | Технологии                          |
+| --------- | ----------------------------------- |
+| Фреймворк | Next.js 16 (App Router), React 19   |
+| Язык      | TypeScript (strict)                 |
+| Стили     | SCSS Modules + CSS-переменные       |
+| Контент   | Markdown + `gray-matter` + `remark` |
+| Шрифты    | `next/font` (Merriweather, Jost)    |
+| Утилиты   | `clsx`                              |
+| Деплой | Vercel |
+
+## Запуск
+
+1. Клонировать
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/ryabukhin-web/ryabukhin-web-site.git
+cd ryabukhin-web-site
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Установить зависимости
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Запустить dev-сервер
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Открыть [http://localhost:3000](http://localhost:3000/).
 
-## Learn More
+5. Сборка
+```bash
+npm run build   # SSG: HTML для всех страниц
+npm run start   # запуск продакшн-сборки
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Структура
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+.
+├── content/                  # MD-контент (Obsidian-friendly)
+│   ├── posts/                # статьи блога
+│   └── projects/             # кейсы проектов
+├── public/
+│   ├── images/               # картинки (посты, проекты, обложки)
+│   ├── icons/                # SVG-иконки
+│   └── favicon/              # фавиконы, manifest
+├── src/
+│   ├── app/                  # App Router: роуты
+│   │   ├── page.tsx          # главная
+│   │   ├── blog/             # /blog, /blog/[slug]
+│   │   └── projects/         # /projects, /projects/[slug]
+│   ├── components/
+│   │   ├── sections/         # секции главной (Hero, Stack, About, ...)
+│   │   ├── cards/            # BlogCard, ProjectCard
+│   │   ├── layout/           # Header, Footer
+│   │   └── ui/               # Section, Grid, Title, Button, Badge, ...
+│   ├── lib/
+│   │   ├── content.ts        # чтение MD, валидация изображений
+│   │   └── site.ts           # контакты, навигация, данные стека
+│   └── styles/               # переменные, миксины, токены
+├── next.config.ts
+└── AGENTS.md                 # правила для кодинг-агентов
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Как добавить контент
 
-## Deploy on Vercel
+### Новая статья блога
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Создать `content/posts/my-post.md`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```md
+---
+title: "Название статьи"
+date: "2026-12-06"
+description: "Краткое описание для карточки и SEO."
+tags: ["react", "typescript"]
+cover: "/images/posts/my-post.jpg"
+draft: false
+---
+
+# Заголовок
+Текст статьи в Markdown.
+```
+### Новый проект
+
+Создать `content/projects/my-project.md`:
+
+```md
+---
+title: "Название проекта"
+date: "2026-12-06"
+description: "Однострочное описание."
+cover: "/images/projects/my-project/cover.jpg"
+stack: ["React", "TypeScript", "Vite"]
+role: "Frontend-разработчик"
+demo: "https://example.com"
+repo: "https://github.com/username/my-project"
+featured: true
+results:
+  - "Lighthouse 98"
+  - "Конверсия +12%"
+gallery:
+  - "/images/projects/my-project/1.jpg"
+  - "/images/projects/my-project/2.jpg"
+---
+
+## Задача
+...
+## Что сделал
+...
+## Результат
+...
+```
+
+`draft: true` - скрыть с сайта. Битые пути к изображениям отсекаются автоматически (`lib/content.ts`).
+### Obsidian
+
+Открыть папку `content/` как vault в Obsidian - свойства (frontmatter) редактируются визуально. Картинки клади в `public/images/...`, в тексте - `![](/images/...)` (не `![[...]]`).
+
+## Стили
+
+- **SCSS Modules** для компонентов (`*.module.sass`), глобальные - в `src/app/globals.scss`.
+- **Токены** - CSS-переменные (`--font-heading`, `--color-accent`) в `:root`.
+- **Брейкпоинты** - SASS-переменные в `src/styles/_variables.scss`.
+- Шрифты - `next/font` (локальный хостинг, без layout shift).
+
+## Скриншоты
+
+| Главная | Проекты | Блог |
+| ------- | ------- | ---- |
+|         |         |      |
+
+## Контакты
+
+- 🌐 Сайт: [ryabukhin-dev.ru](https://ryabukhin-dev.ru/)
+- ✉️ Email: ryabukhinikita@yandex.ru
+- 💬 Telegram: [@RyaNikit](https://t.me/RyaNikit)
+- 🐙 GitHub: [@ryabukhin-web](https://github.com/ryabukhin-web)
