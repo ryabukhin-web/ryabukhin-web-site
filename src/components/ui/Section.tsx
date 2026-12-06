@@ -14,6 +14,7 @@ type SectionProps = {
   id?: string;
   className?: string;
   noWrapper?: boolean;
+  action?: ReactNode;
 };
 
 export function Section({
@@ -24,6 +25,7 @@ export function Section({
   id,
   className,
   noWrapper = false,
+  action,
 }: SectionProps) {
   return (
     <section
@@ -32,19 +34,29 @@ export function Section({
     >
       {noWrapper ? (
         <>
-          {title && (
-            <Title level={titleLevel} variant={["line"]}>
-              {title}
-            </Title>
+          {(title || action) && (
+            <div className={s.section__header}>
+              {title && (
+                <Title level={titleLevel} variant={["line"]}>
+                  {title}
+                </Title>
+              )}
+              {action}
+            </div>
           )}
           {children}
         </>
       ) : (
         <Wrapper>
-          {title && (
-            <Title level={titleLevel} variant={["line"]}>
-              {title}
-            </Title>
+          {(title || action) && (
+            <div className={s.section__header}>
+              {title && (
+                <Title level={titleLevel} variant={["line"]}>
+                  {title}
+                </Title>
+              )}
+              {action}
+            </div>
           )}
           {children}
         </Wrapper>
