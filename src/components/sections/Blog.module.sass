@@ -1,0 +1,31 @@
+.blog
+  &__more
+    margin-top: 32px
+    display: flex
+    justify-content: center
+
+.all-posts-link
+  display: inline-flex
+  align-items: center
+  gap: 10px
+  font-family: var(--font-heading)
+  font-weight: 600
+  color: var(--color-accent, #ff5d2b)
+  text-decoration: none
+  transition: opacity .2s
+
+  &:hover
+    opacity: .7
+
+  &__text
+    border-bottom: 1px solid transparent
+    transition: border-color .2s
+
+  &:hover &__text
+    border-color: currentColor
+
+  &__icon
+    transition: transform .2s
+
+  &:hover &__icon
+    transform: translateX(4px)
