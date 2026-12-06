@@ -1,0 +1,108 @@
+@use '@/styles/variables' as *;
+
+.card
+  display: flex
+  flex-direction: column
+  height: 100%
+  border: 1px solid rgba(0, 0, 0, .08)
+  border-radius: 16px
+  overflow: hidden
+  background: #fff
+  transition: transform .2s, box-shadow .2s
+
+  &:hover
+    transform: translateY(-4px)
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .1)
+
+  &__inner
+    display: flex
+    flex-direction: column
+    flex: 1
+    color: inherit
+    text-decoration: none
+
+  &__image
+    position: relative
+    width: 100%
+    aspect-ratio: 16 / 10
+    background: #f0f0f0
+    overflow: hidden
+
+  &__img
+    object-fit: cover
+    transition: transform .4s ease
+
+  &:hover &__img
+    transform: scale(1.04)
+
+  &__body
+    display: flex
+    flex-direction: column
+    flex: 1
+    padding: 20px
+
+  &__meta
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 12px
+    margin-bottom: 12px
+    font-size: 14px
+    color: #6b6b6b
+
+  &__title
+    margin: 0 0 10px
+    font-family: var(--font-heading)
+    font-size: 22px
+    font-weight: 700
+    line-height: 1.3
+
+  &__text
+    margin: 0 0 16px
+    color: #393a39
+    line-height: 1.6
+    display: -webkit-box
+    -webkit-line-clamp: 2
+    -webkit-box-orient: vertical
+    overflow: hidden
+
+  &__stack
+    display: flex
+    flex-wrap: wrap
+    gap: 8px
+    margin: 0 0 16px
+    padding: 0
+    list-style: none
+
+  &__results
+    margin: auto 0 0
+    padding: 0
+    list-style: none
+    font-size: 14px
+    color: #393a39
+
+    li
+      position: relative
+      padding-left: 18px
+
+      &::before
+        content: '✓'
+        position: absolute
+        left: 0
+        color: var(--color-accent, #ff5d2b)
+
+  &__links
+    display: flex
+    gap: 16px
+    padding: 0 20px 20px
+
+  &__link
+    font-family: var(--font-heading)
+    font-weight: 600
+    color: var(--color-accent, #ff5d2b)
+    text-decoration: none
+    border-bottom: 1px solid transparent
+    transition: border-color .2s
+
+    &:hover
+      border-color: currentColor

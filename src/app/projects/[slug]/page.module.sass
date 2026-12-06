@@ -1,0 +1,134 @@
+@use '@/styles/variables' as *;
+
+.back
+  display: inline-block
+  margin-bottom: 24px
+  color: #6b6b6b
+  text-decoration: none
+
+  &:hover
+    color: var(--color-accent, #ff5d2b)
+
+.header
+  margin-bottom: 32px
+
+.title
+  margin: 0 0 12px
+  font-family: var(--font-heading)
+  font-size: clamp(28px, 4vw, 44px)
+  line-height: 1.15
+
+.description
+  margin: 0 0 20px
+  font-size: 20px
+  color: #393a39
+
+.meta
+  display: flex
+  flex-wrap: wrap
+  gap: 24px
+  margin-bottom: 16px
+  font-size: 15px
+  color: #6b6b6b
+
+.stack
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+  margin: 0 0 20px
+  padding: 0
+  list-style: none
+
+.links
+  display: flex
+  gap: 24px
+  margin-bottom: 8px
+
+  a
+    font-family: var(--font-heading)
+    font-weight: 600
+    color: var(--color-accent, #ff5d2b)
+    text-decoration: none
+    border-bottom: 1px solid transparent
+
+    &:hover
+      border-color: currentColor
+
+.cover
+  position: relative
+  width: 100%
+  aspect-ratio: 16 / 9
+  margin-bottom: 40px
+  border-radius: 16px
+  overflow: hidden
+  background: #f0f0f0
+
+.coverImg
+  object-fit: cover
+
+.content
+  max-width: 800px
+  line-height: 1.75
+
+  :global(h2)
+    margin: 40px 0 16px
+    font-family: var(--font-heading)
+
+  :global(p)
+    margin: 0 0 16px
+
+  :global(ul)
+    margin: 0 0 16px
+    padding-left: 24px
+
+.results
+  margin: 40px 0
+  padding: 24px
+  background: #f7f7f7
+  border-radius: 12px
+
+  h2
+    margin: 0 0 16px
+    font-family: var(--font-heading)
+    font-size: 20px
+
+  ul
+    margin: 0
+    padding: 0
+    list-style: none
+
+    li
+      position: relative
+      padding-left: 24px
+      margin-bottom: 8px
+
+      &::before
+        content: '✓'
+        position: absolute
+        left: 0
+        color: var(--color-accent, #ff5d2b)
+
+.gallery
+  margin: 40px 0
+
+  h2
+    margin: 0 0 20px
+    font-family: var(--font-heading)
+
+.galleryGrid
+  display: grid
+  grid-template-columns: 1fr
+  gap: 20px
+
+  @media (min-width: $breakpoint-md)
+    grid-template-columns: 1fr 1fr
+
+.galleryItem
+  position: relative
+  aspect-ratio: 4 / 3
+  border-radius: 12px
+  overflow: hidden
+  background: #f0f0f0
+
+.galleryImg
+  object-fit: cover
